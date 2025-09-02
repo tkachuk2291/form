@@ -1,0 +1,81 @@
+<form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()" class="main">
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput formControlName="firstName">
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label>Lastname</mat-label>
+    <input matInput formControlName="lastName">
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Choose a date</mat-label>
+    <input matInput [matDatepicker]="picker" formControlName="dateOfBirth">
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+
+  <mat-form-field>
+    <mat-label>Select</mat-label>
+    <mat-select formControlName="framework">
+      <mat-option value="angular">angular</mat-option>
+      <mat-option value="react">react</mat-option>
+      <mat-option value="vue">vue</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  @if (this.feedbackForm.value.framework) {
+    <mat-form-field>
+      <mat-label>Choose Versions</mat-label>
+      <mat-select formControlName="frameworkVersion">
+        @for (version of chooseLanguage(); track version) {
+          <mat-option [value]="version">{{ version }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+
+  <mat-form-field>
+    <mat-label>Enter your email</mat-label>
+    <input
+      matInput
+      placeholder="example@example.com"
+      required
+      formControlName="email"
+    />
+    @if (feedbackForm.get('email')?.hasError('required')) {
+      <mat-error>Email is required</mat-error>
+    }
+
+    @if (feedbackForm.get('email')?.hasError('forbiddenEmail')) {
+      <mat-error>Email is required</mat-error>
+    }
+
+  </mat-form-field>
+
+  <div formArrayName="hobbies">
+    <button type="button" mat-flat-button class="basic-button hobbie-button" (click)="addHobbies()">+ Add hobbie
+    </button>
+
+    @for (hobbie of hobbies.controls; track $index; let i = $index) {
+      <div [formGroupName]="i" class="hobbies-form">
+        <mat-form-field>
+          <mat-label>Hobbie name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Duration</mat-label>
+          <input matInput formControlName="duration">
+        </mat-form-field>
+      </div>
+    }
+  </div>
+  @if (feedbackForm.get('hobbies')?.hasError('required') && isSubmitClicked) {
+    <mat-error>must be at least 1 is hobbie</mat-error>
+  }
+
+  <button type="submit" mat-flat-button class="basic-button">Send</button>
+</form>
+<router-outlet/>

@@ -1,0 +1,27 @@
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+.main{
+  display: flex;
+  flex-direction: column;
+  width:  500px;
+  margin: 0 auto;
+  padding-top:50px;
+}
+
+.hobbies-form{
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.basic-button{
+  background-color: mediumpurple  !important;
+  color: aliceblue !important;
+}
+
+.hobbie-button{
+    margin-bottom: 10px !important;
+  text-align: center;
+}
